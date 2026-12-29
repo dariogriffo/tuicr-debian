@@ -1,0 +1,41 @@
+#!/usr/bin/make -f
+DEB_HOST_ARCH ?= $(shell dpkg-architecture -qDEB_HOST_ARCH)
+TUICR_VERSION := $(shell dpkg-parsechangelog -S Version | sed 's/[-~].*//')
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+
+override_dh_auto_build:
+	@arch="$(DEB_HOST_ARCH)"; \
+	case "$$arch" in \
+		amd64)   TUICR_RELEASE="tuicr-$(TUICR_VERSION)-x86_64-unknown-linux-musl" ;; \
+		arm64)   TUICR_RELEASE="tuicr-$(TUICR_VERSION)-aarch64-unknown-linux-musl" ;; \
+		*) echo "Unsupported architecture: $$arch"; exit 1 ;; \
+	esac; \
+	echo "Downloading $$TUICR_RELEASE for $(TUICR_VERSION)..."; \
+	wget -q "https://github.com/agavra/tuicr/releases/download/v$(TUICR_VERSION)/$$TUICR_RELEASE.tar.gz"; \
+	mkdir -p "$$TUICR_RELEASE"; \
+	tar -xf "$$TUICR_RELEASE.tar.gz" -C "$$TUICR_RELEASE"; \
+	rm -f "$$TUICR_RELEASE.tar.gz"; \
+	[ -f "$$TUICR_RELEASE/tuicr" ] || { echo "Unexpected tarball layout: $$TUICR_RELEASE/tuicr not found"; exit 1; }; \
+	echo "$$TUICR_RELEASE" > .tuicr_release_name
+
+override_dh_auto_install:
+	@TUICR_RELEASE=$$(cat .tuicr_release_name); \
+	install -D -m 755 "$$TUICR_RELEASE/tuicr" debian/tuicr/usr/bin/tuicr
+
+override_dh_auto_test:
+
+override_dh_auto_clean:
+	@if [ -f .tuicr_release_name ]; then \
+		TUICR_RELEASE=$$(cat .tuicr_release_name); \
+		rm -rf "$$TUICR_RELEASE" .tuicr_release_name || true; \
+	fi
+
+override_dh_strip:
+
+override_dh_shlibdeps:
+
+override_dh_dwz:

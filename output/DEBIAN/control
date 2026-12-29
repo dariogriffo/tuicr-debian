@@ -1,0 +1,22 @@
+Source: tuicr
+Section: devel
+Priority: optional
+Maintainer: Dario Griffo <dariogriffo@gmail.com>
+Homepage: https://tuicr.dev/
+Package: tuicr
+Version: tuicr_VERSION-BUILD_VERSION~griffo
+Architecture: SUPPORTED_ARCHITECTURES
+Recommends: git
+Suggests: wl-clipboard | xclip
+Description: code review TUI with vim keybindings
+ tuicr reviews any diff like a GitHub pull request, right from the terminal:
+ browse the changes of a Git, Jujutsu or Mercurial repository (working tree,
+ staged changes or a commit range), leave line and file comments with vim
+ keybindings, and copy the review to the clipboard as Markdown for a coding
+ agent, or submit it to GitHub, GitLab, Gitea, Bitbucket, Azure DevOps or
+ Gerrit.
+ .
+ This package ships upstream's statically linked musl build. Updates come
+ through apt: do not run "tuicr update", which would overwrite the packaged
+ binary. The startup update check can be turned off with --no-update-check or
+ no_update_check = true in the config file.

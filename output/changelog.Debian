@@ -1,0 +1,28 @@
+tuicr (FULL_VERSION) stable; urgency=low
+
+  ## [0.31.0] - 2026-12-12
+
+  ### Features
+
+  - diff: Mark staged and unstaged lines in the gutter (#883)
+  - cli: Review untracked files alongside Git revisions (#998)
+  - layout: Size the file list to its content, capped at 20% (#770)
+  - config: Add copy_on_quit to control the clipboard step of :wq/:x/ZZ (#827)
+  - command: Add :clipq to copy the review and quit without saving (#1006)
+  - diff: Read piped diffs from stdin so tuicr works as git pager.diff (#831)
+  - pr: Add :ready and :draft commands (#1005)
+  - config: Bind keys to actions under [keys.<context>] (#1038)
+  - comment: Add readline editing keys to the comment box (#1040)
+  - export: Add exclude_types to leave comment types out of the export (#1053)
+  - editor: Support {file}/{line} placeholders and leading ~/ expansion (#1050)
+  - gitlab: Make the MR diff page size configurable (#1056)
+
+  ### Bug Fixes
+
+  - jj: Identify commits by change id so comments survive amends (#1059)
+  - git: Split a typechange raw record into its deletion and addition (#1060)
+  - pr: Leave out what a base merge brought in from a commit range diff (#1026)
+  - comment: Save the session when a comment is deleted (#1052)
+
+  Older entries have been trimmed. The complete upstream changelog lives at
+  https://github.com/agavra/tuicr/blob/main/CHANGELOG.md

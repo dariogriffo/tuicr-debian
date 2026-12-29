@@ -1,0 +1,18 @@
+# .deb Packages
+*.deb
+
+# Source packages
+*.dsc
+*.orig.tar.gz
+*.debian.tar.xz
+
+# Downloaded / extracted upstream release artifacts
+tuicr-*-linux-musl/
+tuicr-*-linux-musl.tar.gz
+/usr/
+/DEBIAN/
+/t/
+.tuicr_release_name
+
+.idea/*
+.DS_Store
